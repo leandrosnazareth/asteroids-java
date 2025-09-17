@@ -14,6 +14,8 @@ public class Game {
     private List<Bullet> bullets;
     private int score = 0;
     private int shootCooldown = 0;
+    public static int width = 800;
+    public static int height = 600;
 
     public void run() {
         init();
@@ -45,6 +47,20 @@ public class Game {
 
     private void loop() {
         while (!GLFW.glfwWindowShouldClose(window)) {
+            // Atualiza tamanho da janela
+            int[] fbWidth = new int[1];
+            int[] fbHeight = new int[1];
+            GLFW.glfwGetFramebufferSize(window, fbWidth, fbHeight);
+            width = fbWidth[0];
+            height = fbHeight[0];
+
+            // Sempre atualiza viewport e projeção
+            GL11.glViewport(0, 0, width, height);
+            GL11.glMatrixMode(GL11.GL_PROJECTION);
+            GL11.glLoadIdentity();
+            GL11.glOrtho(0, width, 0, height, -1, 1);
+            GL11.glMatrixMode(GL11.GL_MODELVIEW);
+
             GL11.glClear(GL11.GL_COLOR_BUFFER_BIT);
             update();
             render();
@@ -105,7 +121,7 @@ public class Game {
         GL11.glPushMatrix();
         GL11.glLoadIdentity();
         GL11.glColor3f(1, 1, 0);
-        drawScore(10, 570, "Score: " + score);
+        drawScore(10, height - 30, "Score: " + score); // Placar sempre no topo
         GL11.glPopMatrix();
     }
 

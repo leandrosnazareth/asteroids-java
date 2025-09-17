@@ -8,14 +8,15 @@ public class Ship {
     public void update() {
         x += vx;
         y += vy;
-        // Atrito
         vx *= 0.99f;
         vy *= 0.99f;
-        // Wrap around
-        if (x < 0) x = 800;
-        if (x > 800) x = 0;
-        if (y < 0) y = 600;
-        if (y > 600) y = 0;
+        // Wrap dinâmico usando Game.width e Game.height
+        int width = com.leandrosnazareth.asteroids_java.Game.width;
+        int height = com.leandrosnazareth.asteroids_java.Game.height;
+        if (x < 0) x = width;
+        if (x > width) x = 0;
+        if (y < 0) y = height;
+        if (y > height) y = 0;
     }
 
     public void rotate(float delta) {
