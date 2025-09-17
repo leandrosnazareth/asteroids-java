@@ -34,11 +34,11 @@ public class Ship {
     public void render() {
         GL11.glPushMatrix();
         GL11.glTranslatef(x, y, 0);
-        GL11.glRotatef((float) Math.toDegrees(angle), 0, 0, 1);
+        GL11.glRotatef((float) Math.toDegrees(angle) - 90, 0, 0, 1);
         GL11.glBegin(GL11.GL_TRIANGLES);
-        GL11.glVertex2f(0, 0);
-        GL11.glVertex2f(-10, -20);
-        GL11.glVertex2f(10, -20);
+        GL11.glVertex2f(0, 20);   // Ponta (bico)
+        GL11.glVertex2f(-20, -20); // Base esquerda
+        GL11.glVertex2f(20, -20);  // Base direita
         GL11.glEnd();
         GL11.glPopMatrix();
     }
