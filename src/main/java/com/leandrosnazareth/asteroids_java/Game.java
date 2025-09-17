@@ -89,11 +89,43 @@ public class Game {
     }
 
     private void render() {
+        // Nave azul
+        GL11.glColor3f(0.2f, 0.6f, 1.0f);
         ship.render();
+
+        // Asteroides cinza
+        GL11.glColor3f(0.7f, 0.7f, 0.7f);
         for (Asteroid a : asteroids) a.render();
+
+        // Tiros vermelhos
+        GL11.glColor3f(1.0f, 0.2f, 0.2f);
         for (Bullet b : bullets) b.render();
-        // Renderizar pontuação (simples)
-        GL11.glColor3f(1, 1, 1);
-        // Use glRasterPos e glutBitmapString para texto, mas simplificado aqui
+
+        // Placar
+        GL11.glPushMatrix();
+        GL11.glLoadIdentity();
+        GL11.glColor3f(1, 1, 0);
+        drawScore(10, 570, "Score: " + score);
+        GL11.glPopMatrix();
+    }
+
+    // Método simples para desenhar texto usando bitmap (apenas números/letras básicas)
+    private void drawScore(int x, int y, String text) {
+        GL11.glRasterPos2i(x, y);
+        for (char c : text.toCharArray()) {
+            glutBitmapCharacter(c);
+        }
+    }
+
+    // Simulação de glutBitmapCharacter usando GL11 (apenas ASCII básico)
+    private void glutBitmapCharacter(char c) {
+        // Apenas para demo: desenha um quadradinho para cada caractere
+        GL11.glBegin(GL11.GL_QUADS);
+        GL11.glVertex2f(0, 0);
+        GL11.glVertex2f(8, 0);
+        GL11.glVertex2f(8, 12);
+        GL11.glVertex2f(0, 12);
+        GL11.glEnd();
+        GL11.glTranslatef(9, 0, 0); // Avança para próximo caractere
     }
 }

@@ -5,6 +5,7 @@ import org.lwjgl.opengl.GL11;
 
 public class Asteroid {
     private float x, y, vx, vy;
+    private float[] points;
     private Random rand = new Random();
 
     public Asteroid() {
@@ -12,6 +13,13 @@ public class Asteroid {
         y = rand.nextFloat() * 600;
         vx = (rand.nextFloat() - 0.5f) * 2;
         vy = (rand.nextFloat() - 0.5f) * 2;
+        points = new float[16];
+        for (int i = 0; i < points.length; i += 2) {
+            double angle = Math.PI * 2 * i / points.length;
+            float radius = 18 + rand.nextFloat() * 8;
+            points[i] = (float) Math.cos(angle) * radius;
+            points[i + 1] = (float) Math.sin(angle) * radius;
+        }
     }
 
     public void update() {
@@ -25,12 +33,14 @@ public class Asteroid {
     }
 
     public void render() {
-        GL11.glBegin(GL11.GL_QUADS);
-        GL11.glVertex2f(x - 20, y - 20);
-        GL11.glVertex2f(x + 20, y - 20);
-        GL11.glVertex2f(x + 20, y + 20);
-        GL11.glVertex2f(x - 20, y + 20);
+        GL11.glPushMatrix();
+        GL11.glTranslatef(x, y, 0);
+        GL11.glBegin(GL11.GL_POLYGON);
+        for (int i = 0; i < points.length; i += 2) {
+            GL11.glVertex2f(points[i], points[i + 1]);
+        }
         GL11.glEnd();
+        GL11.glPopMatrix();
     }
     public float getX() { return x; }
     public float getY() { return y; }

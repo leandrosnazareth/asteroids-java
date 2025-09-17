@@ -18,10 +18,16 @@ public class Bullet {
     }
 
     public void render() {
-        GL11.glPointSize(5.0f); // Aumenta o tamanho do ponto
-        GL11.glBegin(GL11.GL_POINTS);
-        GL11.glVertex2f(x, y);
+        GL11.glPushMatrix();
+        GL11.glTranslatef(x, y, 0);
+        GL11.glBegin(GL11.GL_TRIANGLE_FAN);
+        GL11.glVertex2f(0, 0);
+        for (int i = 0; i <= 12; i++) {
+            double angle = i * Math.PI * 2 / 12;
+            GL11.glVertex2f((float) Math.cos(angle) * 3, (float) Math.sin(angle) * 3);
+        }
         GL11.glEnd();
+        GL11.glPopMatrix();
     }
     public float getX() { return x; }
     public float getY() { return y; }
