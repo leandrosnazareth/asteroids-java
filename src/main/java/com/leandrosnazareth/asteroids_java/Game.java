@@ -58,6 +58,7 @@ public class Game {
         if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT) == GLFW.GLFW_PRESS) ship.rotate(0.05f);
         if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT) == GLFW.GLFW_PRESS) ship.rotate(-0.05f);
         if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_UP) == GLFW.GLFW_PRESS) ship.thrust();
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_DOWN) == GLFW.GLFW_PRESS) ship.reverse();
         if (shootCooldown > 0) shootCooldown--;
         if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_SPACE) == GLFW.GLFW_PRESS && shootCooldown == 0) {
             bullets.add(new Bullet(ship.getX(), ship.getY(), ship.getAngle()));

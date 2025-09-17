@@ -27,6 +27,11 @@ public class Ship {
         vy += (float) Math.sin(angle) * 0.05f;
     }
 
+    public void reverse() {
+        vx -= (float) Math.cos(angle) * 0.05f;
+        vy -= (float) Math.sin(angle) * 0.05f;
+    }
+
     public float getX() { return x; }
     public float getY() { return y; }
     public float getAngle() { return angle; }
