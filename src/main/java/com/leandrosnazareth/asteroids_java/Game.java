@@ -1,0 +1,101 @@
+package com.leandrosnazareth.asteroids_java;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import org.lwjgl.glfw.GLFW;
+import org.lwjgl.opengl.GL;
+import org.lwjgl.opengl.GL11;
+
+public class Game {
+    private long window;
+    private Ship ship;
+    private List<Asteroid> asteroids;
+    private List<Bullet> bullets;
+    private int score = 0;
+
+    public void run() {
+        init();
+        loop();
+        GLFW.glfwTerminate();
+    }
+
+    private void init() {
+        String os = System.getProperty("os.name").toLowerCase();
+        System.out.println("Detected OS: " + os);
+        GLFW.glfwInit();
+        window = GLFW.glfwCreateWindow(800, 600, "Asteroids", 0, 0);
+        GLFW.glfwMakeContextCurrent(window);
+        GL.createCapabilities();
+        GL11.glViewport(0, 0, 800, 600);
+        GL11.glMatrixMode(GL11.GL_PROJECTION);
+        GL11.glLoadIdentity();
+        GL11.glOrtho(0, 800, 0, 600, -1, 1);
+        GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        GL11.glClearColor(0, 0, 0, 1); // Fundo preto
+        ship = new Ship();
+        asteroids = new ArrayList<>();
+        bullets = new ArrayList<>();
+        // Adicione asteroides iniciais
+        for (int i = 0; i < 5; i++) {
+            asteroids.add(new Asteroid());
+        }
+    }
+
+    private void loop() {
+        while (!GLFW.glfwWindowShouldClose(window)) {
+            GL11.glClear(GL11.GL_COLOR_BUFFER_BIT);
+            update();
+            render();
+            GLFW.glfwSwapBuffers(window);
+            GLFW.glfwPollEvents();
+        }
+    }
+
+    private void update() {
+        // Polling de teclas para ações contínuas
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT) == GLFW.GLFW_PRESS) ship.rotate(-0.1f);
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT) == GLFW.GLFW_PRESS) ship.rotate(0.1f);
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_UP) == GLFW.GLFW_PRESS) ship.thrust();
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_SPACE) == GLFW.GLFW_PRESS) bullets.add(new Bullet(ship.getX(), ship.getY(), ship.getAngle()));
+        ship.update();
+        for (Asteroid a : asteroids) a.update();
+        for (Bullet b : bullets) b.update();
+        // Colisões
+        Iterator<Asteroid> asteroidIter = asteroids.iterator();
+        while (asteroidIter.hasNext()) {
+            Asteroid a = asteroidIter.next();
+            Iterator<Bullet> bulletIter = bullets.iterator();
+            while (bulletIter.hasNext()) {
+                Bullet b = bulletIter.next();
+                if (Math.abs(a.getX() - b.getX()) < 20 && Math.abs(a.getY() - b.getY()) < 20) {
+                    asteroidIter.remove();
+                    bulletIter.remove();
+                    score += 10;
+                    break;
+                }
+            }
+        }
+        // Adicione novos asteroides se necessário
+        if (asteroids.isEmpty()) {
+            for (int i = 0; i < 5; i++) asteroids.add(new Asteroid());
+        }
+    }
+
+    private void render() {
+        ship.render();
+        for (Asteroid a : asteroids) a.render();
+        for (Bullet b : bullets) b.render();
+        // Renderizar pontuação (simples)
+        GL11.glColor3f(1, 1, 1);
+        // Use glRasterPos e glutBitmapString para texto, mas simplificado aqui
+    }
+}
+        ship.render();
+        for (Asteroid a : asteroids) a.render();
+        for (Bullet b : bullets) b.render();
+        // Renderizar pontuação (simples)
+        GL11.glColor3f(1, 1, 1);
+        // Use glRasterPos e glutBitmapString para texto, mas simplificado aqui
+    }
+}
