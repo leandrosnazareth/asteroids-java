@@ -20,6 +20,7 @@ public class Game {
     public void run() {
         init();
         loop();
+        score = 0; // Zera o placar ao finalizar
         GLFW.glfwTerminate();
     }
 
@@ -67,6 +68,7 @@ public class Game {
             GLFW.glfwSwapBuffers(window);
             GLFW.glfwPollEvents();
         }
+        score = 0; // Zera o placar ao fechar a janela
     }
 
     private void update() {
@@ -98,6 +100,13 @@ public class Game {
                 }
             }
         }
+        // Colisão nave x asteroide
+        for (Asteroid a : asteroids) {
+            if (Math.abs(a.getX() - ship.getX()) < 20 && Math.abs(a.getY() - ship.getY()) < 20) {
+                score = 0; // Zera o placar ao bater
+                // Adicione aqui a lógica para o que acontece quando a nave colide com um asteroide
+            }
+        }
         // Adicione novos asteroides se necessário
         if (asteroids.isEmpty()) {
             for (int i = 0; i < 5; i++) asteroids.add(new Asteroid());
@@ -117,11 +126,11 @@ public class Game {
         GL11.glColor3f(1.0f, 0.2f, 0.2f);
         for (Bullet b : bullets) b.render();
 
-        // Placar
+        // Placar - exibe "Score: X"
         GL11.glPushMatrix();
         GL11.glLoadIdentity();
         GL11.glColor3f(1, 1, 0);
-        drawScore(10, height - 30, "Score: " + score); // Placar sempre no topo
+        drawScore(30, height - 60, "Score: " + score);
         GL11.glPopMatrix();
     }
 
@@ -129,19 +138,20 @@ public class Game {
     private void drawScore(int x, int y, String text) {
         GL11.glRasterPos2i(x, y);
         for (char c : text.toCharArray()) {
-            glutBitmapCharacter(c);
+            drawCharOrDigit(c);
         }
     }
 
-    // Simulação de glutBitmapCharacter usando GL11 (apenas ASCII básico)
-    private void glutBitmapCharacter(char c) {
-        // Apenas para demo: desenha um quadradinho para cada caractere
-        GL11.glBegin(GL11.GL_QUADS);
-        GL11.glVertex2f(0, 0);
-        GL11.glVertex2f(8, 0);
-        GL11.glVertex2f(8, 12);
-        GL11.glVertex2f(0, 12);
-        GL11.glEnd();
-        GL11.glTranslatef(9, 0, 0); // Avança para próximo caractere
+    // Desenha quadrados para letras e dígitos
+    private void drawCharOrDigit(char c) {
+        if (Character.isDigit(c) || Character.isLetter(c) || c == ':' || c == ' ') {
+            GL11.glBegin(GL11.GL_QUADS);
+            GL11.glVertex2f(0, 0);
+            GL11.glVertex2f(16, 0);
+            GL11.glVertex2f(16, 24);
+            GL11.glVertex2f(0, 24);
+            GL11.glEnd();
+        }
+        GL11.glTranslatef(18, 0, 0); // Avança para próximo caractere
     }
 }
