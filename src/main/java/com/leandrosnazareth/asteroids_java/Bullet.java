@@ -7,8 +7,8 @@ public class Bullet {
     public Bullet(float startX, float startY, float angle) {
         x = startX;
         y = startY;
-        vx = (float) Math.cos(angle) * 5;
-        vy = (float) Math.sin(angle) * 5;
+        vx = (float) Math.cos(angle) * 3;
+        vy = (float) Math.sin(angle) * 3;
     }
 
     public void update() {

@@ -13,6 +13,7 @@ public class Game {
     private List<Asteroid> asteroids;
     private List<Bullet> bullets;
     private int score = 0;
+    private int shootCooldown = 0;
 
     public void run() {
         init();
@@ -54,10 +55,14 @@ public class Game {
 
     private void update() {
         // Polling de teclas para ações contínuas
-        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT) == GLFW.GLFW_PRESS) ship.rotate(-0.1f);
-        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT) == GLFW.GLFW_PRESS) ship.rotate(0.1f);
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT) == GLFW.GLFW_PRESS) ship.rotate(-0.05f);
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT) == GLFW.GLFW_PRESS) ship.rotate(0.05f);
         if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_UP) == GLFW.GLFW_PRESS) ship.thrust();
-        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_SPACE) == GLFW.GLFW_PRESS) bullets.add(new Bullet(ship.getX(), ship.getY(), ship.getAngle()));
+        if (shootCooldown > 0) shootCooldown--;
+        if (GLFW.glfwGetKey(window, GLFW.GLFW_KEY_SPACE) == GLFW.GLFW_PRESS && shootCooldown == 0) {
+            bullets.add(new Bullet(ship.getX(), ship.getY(), ship.getAngle()));
+            shootCooldown = 10; // Cooldown de 10 frames
+        }
         ship.update();
         for (Asteroid a : asteroids) a.update();
         for (Bullet b : bullets) b.update();
@@ -83,14 +88,6 @@ public class Game {
     }
 
     private void render() {
-        ship.render();
-        for (Asteroid a : asteroids) a.render();
-        for (Bullet b : bullets) b.render();
-        // Renderizar pontuação (simples)
-        GL11.glColor3f(1, 1, 1);
-        // Use glRasterPos e glutBitmapString para texto, mas simplificado aqui
-    }
-}
         ship.render();
         for (Asteroid a : asteroids) a.render();
         for (Bullet b : bullets) b.render();

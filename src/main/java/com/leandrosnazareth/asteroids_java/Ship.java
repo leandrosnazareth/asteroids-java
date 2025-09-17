@@ -23,8 +23,8 @@ public class Ship {
     }
 
     public void thrust() {
-        vx += (float) Math.cos(angle) * 0.1f;
-        vy += (float) Math.sin(angle) * 0.1f;
+        vx += (float) Math.cos(angle) * 0.05f;
+        vy += (float) Math.sin(angle) * 0.05f;
     }
 
     public float getX() { return x; }
